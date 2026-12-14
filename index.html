@@ -9,8 +9,8 @@
     <meta name="theme-color" content="#101a23" />
     <title>Daybreak — Drone Defense</title>
     <link rel="icon" href="./sun.svg" />
-    <script type="module" crossorigin src="./assets/index-BbXFPo2j.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-B2KJ1VGO.css">
+    <script type="module" crossorigin src="./assets/index-BIxU4hRz.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-fMvwpSq0.css">
   </head>
   <body data-state="menu">
     <canvas id="screen" aria-label="First-person view of Danville"></canvas>
@@ -53,7 +53,16 @@
             >Explore
           </button>
         </div>
-        <div class="record">Personal best &nbsp; <strong id="best">000000</strong></div>
+        <div class="party-actions">
+          <button id="friends" disabled>
+            <svg viewBox="0 0 24 24">
+              <circle cx="9" cy="7" r="3.4" />
+              <path d="M2 20v-2c0-7 14-7 14 0v2M16 4a3 3 0 0 1 0 6m2 4c3 0 4 2 4 5" />
+            </svg>
+            Play with friends
+          </button>
+          <div class="record">Best &nbsp; <strong id="best">000000</strong></div>
+        </div>
       </div>
       <div class="sector">
         <div class="eyebrow">
@@ -69,9 +78,10 @@
           ><button id="next" aria-label="Next location">›</button>
         </div>
       </div>
-      <footer><button id="credits">Map credits</button><span>WEB EDITION &nbsp; / &nbsp; 01</span></footer>
+      <footer><button id="credits">Map credits</button><span>WEB EDITION &nbsp; / &nbsp; 02</span></footer>
     </main>
     <div id="hud">
+      <div id="team" hidden></div>
       <div id="mission">
         <div class="kicker" id="round">WAVE 01 / 05</div>
         <span id="left"></span>
