@@ -1,4 +1,4 @@
-DAYBREAK   /   Gun Game   /   Web edition 03
+DAYBREAK   /   Gun Game   /   Web edition 04
 
 An original game set in a stylized interpretation of Danville, California.
 
@@ -15,6 +15,7 @@ The map is intended for play. It is unsuitable for navigation or surveying.
 
 The additional inferred structures in the game use point-cloud data.
 Private rooms use PeerJS and WebRTC. No camera or microphone is used.
+Andrew's card line uses a stock ElevenLabs voice. His other lines are original recordings.
 Game library and typeface licenses follow.
 
 
