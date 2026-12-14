@@ -7,8 +7,8 @@
     <title>Daybreak — Gun Game</title>
     <link rel="icon" href="./sun.svg" />
     <link rel="preload" href="./cargo-dog.png" as="image" />
-    <script type="module" crossorigin src="./assets/index-9nB0Foas.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CvVn3U1u.css">
+    <script type="module" crossorigin src="./assets/index-gIpeEvXe.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BrksiqRg.css">
   </head>
   <body data-view="lobby">
     <canvas id="screen" aria-label="Daybreak game"></canvas>
@@ -29,7 +29,7 @@
       </header>
       <section id="pick">
         <h1>Gun Game<i></i></h1>
-        <div class="subline">Free for all <strong>/</strong> 12 stages</div>
+        <div class="subline">Free for all <strong>/</strong> <span id="stageCount"></span> stages</div>
         <button id="ladder" class="edge"><i data-icon="bars"></i>View ladder</button>
         <div id="choice" aria-live="polite">
           <h2 id="runner"></h2>
@@ -68,6 +68,7 @@
     </main>
     <div id="hud" hidden>
       <div id="caption" aria-live="polite"></div>
+      <div id="scope" hidden><i></i></div>
       <div id="injury"></div>
       <div id="radarWrap"><canvas id="radar" width="300" height="300"></canvas><span id="road"></span></div>
       <button id="board">
@@ -79,6 +80,8 @@
       <div id="state"></div>
       <div id="cross"><i></i><i></i><i></i><i></i></div>
       <div id="marker"></div>
+      <div id="damageNumber"></div>
+      <div id="bearing" hidden></div>
       <div id="message"></div>
       <div id="status"></div>
       <div id="vital">
@@ -89,15 +92,17 @@
       <span id="gasTimer" hidden></span>
       <div id="loadout">
         <div id="progress"></div>
+        <div id="action"></div>
         <b id="tier"></b><span id="ammo"></span><small id="after"></small>
       </div>
       <div id="touch">
         <div id="stick"><i></i></div>
+        <button id="melee" data-icon="melee" aria-label="Quick melee"></button>
         <button id="boost" data-icon="jump" aria-label="Jump"></button>
         <button id="slide" data-icon="slide" aria-label="Slide"></button>
         <button id="reload" data-icon="reload" aria-label="Reload"></button>
         <button id="fire" data-icon="target" aria-label="Fire"></button>
-        <button id="aim" data-icon="zoom" aria-label="Zoom"></button>
+        <button id="aim" data-icon="zoom" aria-label="Aim down sights"></button>
         <button id="throwGas" aria-label="Throw stink grenade">Gas</button>
       </div>
     </div>
