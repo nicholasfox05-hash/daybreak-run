@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#0d1620" />
+    <title>Daybreak — Gun Game</title>
+    <link rel="icon" href="./sun.svg" />
+    <link rel="preload" href="./cargo-dog.png" as="image" />
+    <script defer src="./legacy-cursor.js"></script>
+    <script type="module" crossorigin src="./assets/index-CHWYhOHY.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CQOPEFTz.css">
+  </head>
+  <body data-view="lobby">
+    <canvas id="screen" aria-label="Daybreak game"></canvas>
+    <main id="lobby">
+      <div id="hero" aria-hidden="true"></div>
+      <header>
+        <div class="brand"><img src="./sun.svg" alt="" />Daybreak</div>
+        <nav>
+          <button
+            id="controls"
+            data-icon="tune"
+            title="Controls and settings"
+            aria-label="Controls and settings"
+          ></button>
+          <button id="audio" data-icon="sound" title="Toggle audio" aria-label="Toggle audio"></button>
+          <button id="full" data-icon="full" title="Fullscreen" aria-label="Fullscreen"></button>
+        </nav>
+      </header>
+      <section id="pick">
+        <h1>Gun Game<i></i></h1>
+        <div class="subline">Free for all <strong>/</strong> <span id="stageCount"></span> stages</div>
+        <button id="ladder" class="edge"><i data-icon="bars"></i>View ladder</button>
+        <div id="choice" aria-live="polite">
+          <h2 id="runner"></h2>
+          <div class="power"><i id="powerIcon"></i><span id="power"></span></div>
+          <p id="info"></p>
+        </div>
+        <div id="portraits" aria-label="Choose your runner"></div>
+      </section>
+      <section id="room">
+        <div id="cap">
+          <h2>Lobby</h2>
+          <span id="count"></span>
+        </div>
+        <div id="roster"></div>
+        <div id="actions">
+          <button class="edge" id="invite">Invite</button>
+          <button class="edge" id="join">Join</button>
+        </div>
+        <div id="roomStatus" aria-live="polite"></div>
+      </section>
+      <footer>
+        <div class="edge" id="map">
+          <button id="prev" data-icon="prev" aria-label="Previous arena"></button>
+          <button id="choose"><i data-icon="pin"></i><span id="site"></span></button>
+          <button id="next" data-icon="next" aria-label="Next arena"></button>
+        </div>
+        <label class="edge" id="rivals"
+          ><select id="bots" aria-label="Bot rivals"></select
+          ><i data-icon="down"></i
+        ></label>
+        <div id="ready">
+          <button id="unlock" hidden>Unlock</button>
+          <button id="lock" class="primary"><span>Lock in</span><i data-icon="arrow"></i></button>
+        </div>
+      </footer>
+    </main>
+    <div id="hud" hidden>
+      <div id="caption" aria-live="polite"></div>
+      <div id="scope" hidden><i></i></div>
+      <div id="injury"></div>
+      <div id="radarWrap"><canvas id="radar" width="300" height="300"></canvas><span id="road"></span></div>
+      <button id="board">
+        <span id="rank"></span>
+        <div id="miniRanks"></div>
+      </button>
+      <button id="pause" aria-label="Pause" data-icon="pause"></button>
+      <div id="feed"></div>
+      <div id="state"></div>
+      <div id="cross"><i></i><i></i><i></i><i></i></div>
+      <div id="marker"></div>
+      <div id="damageNumber"></div>
+      <div id="bearing" hidden></div>
+      <div id="message"></div>
+      <div id="status"></div>
+      <div id="vital">
+        <span id="hp"></span><span id="fuel"></span>
+        <div id="health"><i></i></div>
+      </div>
+      <button id="skill"><i id="glyph"></i><span id="skillName"></span><b id="cool"></b></button>
+      <span id="gasTimer" hidden></span>
+      <div id="loadout">
+        <div id="progress"></div>
+        <div id="action"></div>
+        <b id="tier"></b><span id="ammo"></span><small id="after"></small>
+      </div>
+      <div id="touch">
+        <div id="stick"><i></i></div>
+        <button id="melee" data-icon="melee" aria-label="Quick melee"></button>
+        <button id="boost" data-icon="jump" aria-label="Jump"></button>
+        <button id="slide" data-icon="slide" aria-label="Slide"></button>
+        <button id="reload" data-icon="reload" aria-label="Reload"></button>
+        <button id="fire" data-icon="target" aria-label="Fire"></button>
+        <button id="aim" data-icon="zoom" aria-label="Aim down sights"></button>
+        <button id="throwGas" aria-label="Throw stink grenade">Gas</button>
+      </div>
+    </div>
+    <div id="overlay" hidden>
+      <section id="panel" role="dialog" aria-modal="true" aria-labelledby="title">
+        <button id="close" data-icon="close" aria-label="Close"></button>
+        <h2 id="title"></h2>
+        <div id="details"></div>
+        <div id="choices"></div>
+      </section>
+    </div>
+    <div id="toast" aria-live="polite"></div>
+  </body>
+</html>

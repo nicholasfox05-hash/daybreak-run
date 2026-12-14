@@ -4,19 +4,20 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover" />
     <meta name="theme-color" content="#0d1620" />
+    <base href="./preview-08/" />
+    <script>if (new URLSearchParams(location.search).get("v") === "6") location.replace(new URL("edition-06.html" + location.search + location.hash, location.href))</script>
     <title>Daybreak — Gun Game</title>
     <link rel="icon" href="./sun.svg" />
     <link rel="preload" href="./cargo-dog.png" as="image" />
-    <script defer src="./legacy-cursor.js"></script>
-    <script type="module" crossorigin src="./assets/index-CHWYhOHY.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CQOPEFTz.css">
+    <script type="module" crossorigin src="./assets/index-B1X2hcW8.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D9aix9zO.css">
   </head>
   <body data-view="lobby">
     <canvas id="screen" aria-label="Daybreak game"></canvas>
     <main id="lobby">
       <div id="hero" aria-hidden="true"></div>
       <header>
-        <div class="brand"><img src="./sun.svg" alt="" />Daybreak</div>
+        <div class="brand"><img src="./sun.svg" alt="" />Daybreak<small>08</small></div>
         <nav>
           <button
             id="controls"
@@ -31,7 +32,16 @@
       <section id="pick">
         <h1>Gun Game<i></i></h1>
         <div class="subline">Free for all <strong>/</strong> <span id="stageCount"></span> stages</div>
-        <button id="ladder" class="edge"><i data-icon="bars"></i>View ladder</button>
+        <div class="tools08">
+          <button id="ladder" class="edge"><i data-icon="bars"></i>View ladder</button>
+          <button id="fly" class="edge" title="Solo flight over Danville">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M2 12a10 10 0 0 1 20 0M2 12q3-3 6 0 4-3 8 0 3-3 6 0L12 21ZM8 12l4 9 4-9M8 12q0-7 4-10 4 3 4 10"
+              /></svg
+            >Test flight
+          </button>
+        </div>
         <div id="choice" aria-live="polite">
           <h2 id="runner"></h2>
           <div class="power"><i id="powerIcon"></i><span id="power"></span></div>
@@ -76,6 +86,7 @@
         <span id="rank"></span>
         <div id="miniRanks"></div>
       </button>
+      <button id="captureMouse" hidden title="Optional mouse lock. Press Esc to release.">Capture mouse · L</button>
       <button id="pause" aria-label="Pause" data-icon="pause"></button>
       <div id="feed"></div>
       <div id="state"></div>
@@ -85,6 +96,11 @@
       <div id="bearing" hidden></div>
       <div id="message"></div>
       <div id="status"></div>
+      <div id="promotion" hidden>
+        <i data-icon="jump"></i>
+        <div><small></small><b></b></div>
+      </div>
+      <div id="digest" hidden></div>
       <div id="vital">
         <span id="hp"></span><span id="fuel"></span>
         <div id="health"><i></i></div>
