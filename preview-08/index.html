@@ -7,8 +7,8 @@
     <title>Daybreak — Gun Game</title>
     <link rel="icon" href="./sun.svg" />
     <link rel="preload" href="./cargo-dog.png" as="image" />
-    <script type="module" crossorigin src="./assets/index-DaALRuXL.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-yd4XOqO3.css">
+    <script type="module" crossorigin src="./assets/index-JPJkTGLD.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-mFrvEbLQ.css">
   </head>
   <body data-view="lobby">
     <canvas id="screen" aria-label="Daybreak game"></canvas>
@@ -41,7 +41,12 @@
           </button>
         </div>
         <div id="choice" aria-live="polite">
-          <h2 id="runner"></h2>
+          <div class="runnerHeading">
+            <h2 id="runner"></h2>
+            <button id="audition" hidden title="Hear Sears’s voice lines">
+              <i data-icon="sound"></i><span>Voices</span>
+            </button>
+          </div>
           <div class="power"><i id="powerIcon"></i><span id="power"></span></div>
           <p id="info"></p>
         </div>
