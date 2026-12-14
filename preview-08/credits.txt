@@ -17,7 +17,10 @@ The additional inferred structures in the game use point-cloud data.
 Private rooms use PeerJS and WebRTC. No camera or microphone is used.
 Andrew's card line uses a stock ElevenLabs voice. His other lines are original recordings.
 Alec's two game cues are excerpts from the supplied recording.
-Lobby art includes AI illustrations based on submitted references. Runner models, music, dog voices, effects and motion are procedural.
+Lobby art includes AI illustrations based on submitted references. Runner models, match music, dog voices, effects and motion are procedural.
+Lobby songs created with Suno for Escape from Danville
+  Who Put the Dog on the Roof? (1A)
+  Put It on My Card (2A)
 Game library and typeface licenses follow.
 
 
