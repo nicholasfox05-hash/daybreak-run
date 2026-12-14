@@ -1,31 +1,121 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101a23"><title>Daybreak — Drone Defense</title><link rel="icon" href="./sun.svg">  <script type="module" crossorigin src="./assets/index-CKYtXyot.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DiYi5yx0.css">
-</head>
-<body data-state="menu">
-<canvas id="screen" aria-label="First-person view of Danville"></canvas>
-<div id="vignette"></div><div id="damage"></div>
-<div id="bar"><div class="brand"><img src="./sun.svg" alt=""> <span>DAYBREAK</span></div>
-<div class="buttons"><button id="help" aria-label="How to play" title="How to play"><svg viewBox="0 0 24 24"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2ZM6 10h.1M10 10h.1M14 10h.1M18 10h.1M8 14h8"/></svg></button><button id="audio" aria-label="Mute sound" title="Toggle sound"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9z"/><path id="waves" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path id="mute" d="m16 9 6 6m0-6-6 6"/></svg></button><button id="fullscreen" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg></button></div></div>
-<main id="menu">
- <div class="intro"><div class="eyebrow"><b></b> DANVILLE &nbsp; / &nbsp; CALIFORNIA</div>
- <h1>DAYBREAK</h1><div class="strap"><i></i><span>DRONE DEFENSE</span><i></i></div>
- <p id="summary">Clear five waves of rogue drones.<br>Chain eliminations to beat your best score.</p>
- <div class="actions"><button class="primary" id="play" disabled><span>Loading map</span><svg viewBox="0 0 30 22"><path d="M2 11h24M16 2l10 9-10 9"/></svg></button>
- <button class="sub" id="explore" disabled><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5Z"/></svg>Explore</button></div>
- <div class="record">Personal best &nbsp; <strong id="best">000000</strong></div></div>
- <div class="sector"><div class="eyebrow"><svg viewBox="0 0 24 24"><path d="M12 22s8-9 8-13a8 8 0 1 0-16 0c0 4 8 13 8 13Z"/><circle cx="12" cy="9" r="2.5"/></svg> STARTING POINT</div>
- <div class="location"><button id="prev" aria-label="Previous location">‹</button><button id="choose"><span id="site">Casablanca Court</span><small>Open map</small></button><button id="next" aria-label="Next location">›</button></div></div>
- <footer><button id="credits">Map credits</button><span>WEB EDITION &nbsp; / &nbsp; 01</span></footer>
-</main>
-<div id="hud">
- <div id="mission"><div class="kicker" id="round">WAVE 01 / 05</div><span id="left"></span><div id="pips"></div></div>
- <button id="radar" title="Open map (M)"><canvas id="mini" width="320" height="320"></canvas><div id="road"></div></button>
- <div id="points"><small>SCORE</small><b id="score">000000</b><span id="combo"></span></div>
- <div id="topmsg"></div><div id="reticle"><i></i><i></i><i></i><i></i></div><div id="hit">×</div><div id="notice"></div>
- <div id="status"><div><strong>+</strong> <b id="hp">100</b></div><div class="track"><i id="health"></i></div></div>
- <div id="ammo"><small>ARC &nbsp; / &nbsp; 01</small><div><b id="charge">24</b> <span>/ 24</span></div><div class="track"><i id="energy"></i></div></div>
- <div id="hint"></div><button id="pause" aria-label="Pause">Ⅱ</button>
- <div id="touch"><div id="stick"><i></i></div><button id="blast" aria-label="Fire"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/><circle cx="12" cy="12" r="1.7"/></svg></button><button id="boost" aria-label="Jump">↑</button><button id="cell" aria-label="Recharge">↻</button></div>
-</div>
-<div id="overlay" hidden><div id="panel"><button id="close" aria-label="Close">×</button><div class="eyebrow" id="overline"></div><h2 id="title"></h2><div id="details"></div><div id="choices"></div></div></div></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101a23" />
+    <title>Daybreak — Drone Defense</title>
+    <link rel="icon" href="./sun.svg" />
+    <script type="module" crossorigin src="./assets/index-BbXFPo2j.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B2KJ1VGO.css">
+  </head>
+  <body data-state="menu">
+    <canvas id="screen" aria-label="First-person view of Danville"></canvas>
+    <div id="vignette"></div>
+    <div id="damage"></div>
+    <div id="bar">
+      <div class="brand"><img src="./sun.svg" alt="" /> <span>DAYBREAK</span></div>
+      <div class="buttons">
+        <button id="help" aria-label="How to play" title="How to play">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2ZM6 10h.1M10 10h.1M14 10h.1M18 10h.1M8 14h8"
+            />
+          </svg></button
+        ><button id="audio" aria-label="Mute sound" title="Toggle sound">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 9v6h4l5 4V5L7 9z" />
+            <path id="waves" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14" />
+            <path id="mute" d="m16 9 6 6m0-6-6 6" />
+          </svg></button
+        ><button id="fullscreen" aria-label="Full screen" title="Full screen">
+          <svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5" /></svg>
+        </button>
+      </div>
+    </div>
+    <main id="menu">
+      <div class="intro">
+        <div class="eyebrow"><b></b> DANVILLE &nbsp; / &nbsp; CALIFORNIA</div>
+        <h1>DAYBREAK</h1>
+        <div class="strap"><i></i><span>DRONE DEFENSE</span><i></i></div>
+        <p id="summary">Clear five waves of rogue drones.<br />Chain eliminations to beat your best score.</p>
+        <div class="actions">
+          <button class="primary" id="play" disabled>
+            <span>Loading map</span><svg viewBox="0 0 30 22"><path d="M2 11h24M16 2l10 9-10 9" /></svg>
+          </button>
+          <button class="sub" id="explore" disabled>
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" />
+              <path d="m16 8-2.5 5.5L8 16l2.5-5.5Z" /></svg
+            >Explore
+          </button>
+        </div>
+        <div class="record">Personal best &nbsp; <strong id="best">000000</strong></div>
+      </div>
+      <div class="sector">
+        <div class="eyebrow">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 22s8-9 8-13a8 8 0 1 0-16 0c0 4 8 13 8 13Z" />
+            <circle cx="12" cy="9" r="2.5" />
+          </svg>
+          STARTING POINT
+        </div>
+        <div class="location">
+          <button id="prev" aria-label="Previous location">‹</button
+          ><button id="choose"><span id="site">Casablanca Court</span><small>Open map</small></button
+          ><button id="next" aria-label="Next location">›</button>
+        </div>
+      </div>
+      <footer><button id="credits">Map credits</button><span>WEB EDITION &nbsp; / &nbsp; 01</span></footer>
+    </main>
+    <div id="hud">
+      <div id="mission">
+        <div class="kicker" id="round">WAVE 01 / 05</div>
+        <span id="left"></span>
+        <div id="pips"></div>
+      </div>
+      <button id="radar" title="Open map (M)">
+        <canvas id="mini" width="320" height="320"></canvas>
+        <div id="road"></div>
+      </button>
+      <div id="points"><small>SCORE</small><b id="score">000000</b><span id="combo"></span></div>
+      <div id="topmsg"></div>
+      <div id="reticle"><i></i><i></i><i></i><i></i></div>
+      <div id="hit">×</div>
+      <div id="notice"></div>
+      <div id="status">
+        <div><strong>+</strong> <b id="hp">100</b></div>
+        <div class="track"><i id="health"></i></div>
+      </div>
+      <div id="ammo">
+        <small>ARC &nbsp; / &nbsp; 01</small>
+        <div><b id="charge">24</b> <span>/ 24</span></div>
+        <div class="track"><i id="energy"></i></div>
+      </div>
+      <div id="hint"></div>
+      <button id="pause" aria-label="Pause">Ⅱ</button>
+      <div id="touch">
+        <div id="stick"><i></i></div>
+        <button id="blast" aria-label="Fire">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="8" />
+            <path d="M12 1v6m0 10v6M1 12h6m10 0h6" />
+            <circle cx="12" cy="12" r="1.7" />
+          </svg></button
+        ><button id="boost" aria-label="Jump">↑</button><button id="cell" aria-label="Recharge">↻</button>
+      </div>
+    </div>
+    <div id="overlay" hidden>
+      <div id="panel">
+        <button id="close" aria-label="Close">×</button>
+        <div class="eyebrow" id="overline"></div>
+        <h2 id="title"></h2>
+        <div id="details"></div>
+        <div id="choices"></div>
+      </div>
+    </div>
+  </body>
+</html>
