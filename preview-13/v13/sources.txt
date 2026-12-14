@@ -1,0 +1,19 @@
+Daybreak 13 environment materials
+
+The material textures are compressed, channel-packed derivatives. The sky is a tone-mapped panorama. The original third-party sources below are CC0.
+
+Poly Haven · https://polyhaven.com/license
+
+Rob Tuytel
+https://polyhaven.com/a/asphalt_02
+https://polyhaven.com/a/roof_tiles_14
+https://polyhaven.com/a/wood_planks_grey
+https://polyhaven.com/a/plastered_wall_04
+
+Greg Zaal and Jarod Guest
+https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky
+
+ambientCG · https://docs.ambientcg.com/license/
+https://ambientcg.com/view?id=Grass004
+
+The ambient shade map was baked from the game terrain. The foliage cluster is procedurally drawn.
