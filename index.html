@@ -4,21 +4,26 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover" />
     <meta name="theme-color" content="#0d1620" />
-    <base href="./preview-08/" />
+    <base href="./preview-16/" />
     <script>if (new URLSearchParams(location.search).get("v") === "6") location.replace(new URL("edition-06.html" + location.search + location.hash, location.href))</script>
-    <title>Daybreak — Gun Game</title>
+    <title>Escape from Danville · V16</title>
     <link rel="icon" href="./sun.svg" />
-    <link rel="preload" href="./cargo-dog.png" as="image" />
-    <script type="module" crossorigin src="./assets/index-CvpFxgRY.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-LIPdSRLC.css">
+    <link rel="preload" href="./hangar.webp" as="image" />
+    <script type="module" crossorigin src="./assets/index-Dm3eYHzY.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Nh3xAlLc.css">
   </head>
   <body data-view="lobby">
-    <canvas id="screen" aria-label="Daybreak game"></canvas>
+    <canvas id="screen" aria-label="Escape from Danville"></canvas>
     <main id="lobby">
       <div id="hero" aria-hidden="true"></div>
       <header>
-        <div class="brand"><img src="./sun.svg" alt="" />Daybreak<small>08</small></div>
+        <div class="brand"><img src="./sun.svg" alt="" /><span>Escape <em>from</em> Danville</span><small>16</small></div>
         <nav>
+          <button id="collection15" type="button" aria-label="Knife collection">Knives</button>
+          <button id="career" aria-label="Career and rewards">Career</button>
+          <button id="social" aria-label="Friends and profile" hidden>
+            <i data-icon="friends"></i><span id="socialName">Friends</span><span id="friendCount" hidden></span>
+          </button>
           <button
             id="controls"
             data-icon="tune"
@@ -30,9 +35,14 @@
         </nav>
       </header>
       <section id="pick">
-        <h1>Gun Game<i></i></h1>
-        <div class="subline">Free for all <strong>/</strong> <span id="stageCount"></span> stages</div>
+        <h1><span id="playlistName">Battle Royale</span><i></i></h1>
+        <div class="playlists11" aria-label="Game mode">
+          <button id="royale11" aria-pressed="true">Battle Royale</button>
+          <button id="gun11" aria-pressed="false">Gun Game</button>
+        </div>
+        <div class="subline"><span id="rule11"></span><span id="stageCount" hidden></span></div>
         <div class="tools08">
+          <button id="brief11" class="edge"><i data-icon="pin"></i>Drop guide</button>
           <button id="ladder" class="edge"><i data-icon="bars"></i>View ladder</button>
           <button id="fly" class="edge" title="Solo flight over Danville">
             <svg viewBox="0 0 24 24">
@@ -51,6 +61,7 @@
           </div>
           <div class="power"><i id="powerIcon"></i><span id="power"></span></div>
           <p id="info"></p>
+          <div id="stats12"><span><b id="statHP"></b> HP</span><span><b id="statSpeed"></b> Speed</span><span><b id="statCool"></b> Cooldown</span></div>
         </div>
         <div id="portraits" aria-label="Choose your runner"></div>
       </section>
@@ -59,12 +70,18 @@
           <h2>Lobby</h2>
           <span id="count"></span>
         </div>
-        <div id="roster"></div>
+        <div id="locks16" hidden></div>
+        <div id="roster" role="region" aria-label="Players in this room"></div>
         <div id="actions">
           <button class="edge" id="invite">Invite</button>
           <button class="edge" id="join">Join</button>
         </div>
         <div id="roomStatus" aria-live="polite"></div>
+        <div id="exploreRow16">
+          <button id="explore12" disabled class="edge" title="Explore on foot, drive a car or visit a house"><i data-icon="pin"></i> Explore</button>
+          <button id="campus16" disabled class="edge" title="Visit the Ridgewave campus and run the checkpoint course">Campus</button>
+          <button id="townTour16" class="edge" hidden title="Walk or fly around the Danville and Blackhawk exterior preview">Town tour</button>
+        </div>
       </section>
       <footer>
         <div class="edge" id="map">
@@ -82,8 +99,32 @@
         </div>
       </footer>
     </main>
+    <section id="replay10" hidden aria-label="Elimination replay">
+      <div class="replayTitle"><i></i><b id="clipType"></b><span id="clipTime"></span></div>
+      <div id="clipNames"></div>
+      <button id="skipClip">Skip <span>Space</span></button>
+      <div id="clipTrack"><i></i></div>
+    </section>
     <div id="hud" hidden>
+      <div id="tour12" hidden><b id="tourLabel"></b><small id="tourHelp">WASD to move · E to interact · Esc to leave</small><button id="tourExit">Lobby</button></div>
+      <button id="camera13" hidden type="button"><kbd>V</kbd><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 2-2Z"/><circle cx="12" cy="13" r="4"/></svg><span>Chase view</span></button>
+      <button id="use13" hidden><kbd>E</kbd><span></span></button>
+      <div id="dash13" hidden><small id="seat13"></small><strong id="speed13"></strong><span>MPH</span><i></i><div id="steer13"></div></div>
+      <div id="place13" hidden><i data-icon="pin"></i><span></span></div>
+      <div id="aim12" hidden></div>
+      <div id="mud11" aria-hidden="true"></div>
+      <div id="multi15" role="status"></div>
+      <i id="spark15" aria-hidden="true"></i>
+      <div id="dad14" hidden role="status"><b>Keston’s dad</b> <span></span></div>
       <div id="caption" aria-live="polite"></div>
+      <div id="flight11" hidden>
+        <span id="nearest11"></span><b id="air11"></b>
+        <button id="jump11" class="primary">Jump</button>
+        <small id="steer11"></small>
+      </div>
+      <div id="watch11" hidden><b id="place11"></b><span id="watchName11"></span><button class="edge" id="next11">Next</button></div>
+      <button id="swap11" class="edge" hidden></button>
+      <div id="compass11" hidden><i>↑</i><span></span></div>
       <div id="scope" hidden><i></i></div>
       <div id="injury"></div>
       <div id="radarWrap"><canvas id="radar" width="300" height="300"></canvas><span id="road"></span></div>
@@ -96,7 +137,12 @@
       <div id="feed"></div>
       <div id="state"></div>
       <div id="cross"><i></i><i></i><i></i><i></i></div>
-      <div id="marker"></div>
+      <div id="marker" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div id="elimination14" role="status" hidden><span>Eliminated</span> <strong></strong></div>
+      <div id="heading14" hidden><div></div><strong></strong></div>
+      <div id="belt14" hidden aria-label="Inventory"><div id="item14"></div><div id="cells14"></div><button id="drop14" type="button">X · Drop</button></div>
+      <div id="busy14" hidden><b></b><small></small><i></i></div>
+      <div id="reload14" hidden><i></i></div>
       <div id="damageNumber"></div>
       <div id="bearing" hidden></div>
       <div id="message"></div>
@@ -107,8 +153,9 @@
       </div>
       <div id="digest" hidden></div>
       <div id="vital">
+        <div id="shield14" hidden><i></i><strong></strong></div>
         <span id="hp"></span><span id="fuel"></span>
-        <div id="health"><i></i></div>
+        <div id="health"><i></i><b></b></div>
       </div>
       <button id="skill"><i id="glyph"></i><span id="skillName"></span><b id="cool"></b></button>
       <span id="gasTimer" hidden></span>
@@ -119,6 +166,7 @@
       </div>
       <div id="touch">
         <div id="stick"><i></i></div>
+        <button id="draw15" type="button" aria-label="Switch knife">B</button>
         <button id="melee" data-icon="melee" aria-label="Quick melee"></button>
         <button id="boost" data-icon="jump" aria-label="Jump"></button>
         <button id="slide" data-icon="slide" aria-label="Slide"></button>
@@ -135,6 +183,10 @@
         <div id="details"></div>
         <div id="choices"></div>
       </section>
+    </div>
+    <div id="rejoin" hidden role="status">
+      <span>Reconnecting</span><strong id="secondsLeft"></strong>
+      <button id="cancelRejoin">Leave</button>
     </div>
     <div id="toast" aria-live="polite"></div>
   </body>
