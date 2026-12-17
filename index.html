@@ -6,18 +6,24 @@
     <meta name="theme-color" content="#0d1620" />
     <base href="./preview-16/" />
     <script>if (new URLSearchParams(location.search).get("v") === "6") location.replace(new URL("edition-06.html" + location.search + location.hash, location.href))</script>
-    <title>Escape from Danville · V16</title>
+    <title>Escape from Danville · V17</title>
     <link rel="icon" href="./sun.svg" />
     <link rel="preload" href="./hangar.webp" as="image" />
     <script type="module" crossorigin src="./assets/index-Dm3eYHzY.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-Nh3xAlLc.css">
-  </head>
+  <style>
+ #seek17{color:#ff997b;white-space:nowrap}
+ #seek17:hover,#seek17:focus-visible{background:#c8412d;color:#fff}
+ #lobby .playlists11{max-width:100%;width:max-content}
+ #lobby .playlists11 button{padding-inline:clamp(5px,1vw,17px)}
+ @media(max-width:650px){#lobby .playlists11 button{font-size:clamp(10px,3.35vw,16px)}}
+ </style></head>
   <body data-view="lobby">
     <canvas id="screen" aria-label="Escape from Danville"></canvas>
     <main id="lobby">
       <div id="hero" aria-hidden="true"></div>
       <header>
-        <div class="brand"><img src="./sun.svg" alt="" /><span>Escape <em>from</em> Danville</span><small>16</small></div>
+        <div class="brand"><img src="./sun.svg" alt="" /><span>Escape <em>from</em> Danville</span><small>17</small></div>
         <nav>
           <button id="collection15" type="button" aria-label="Knife collection">Knives</button>
           <button id="career" aria-label="Career and rewards">Career</button>
@@ -39,6 +45,7 @@
         <div class="playlists11" aria-label="Game mode">
           <button id="royale11" aria-pressed="true">Battle Royale</button>
           <button id="gun11" aria-pressed="false">Gun Game</button>
+          <button id="seek17" onclick="location.assign('/seek/')">Sears &amp; Seek</button>
         </div>
         <div class="subline"><span id="rule11"></span><span id="stageCount" hidden></span></div>
         <div class="tools08">
