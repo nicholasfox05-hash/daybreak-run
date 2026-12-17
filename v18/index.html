@@ -3,16 +3,16 @@
   <head>
 <meta name="referrer" content="no-referrer">
 <base href="/preview-16/">
-<script type="module" src="/v18/assets18/profile-FFHU1SIC.js"></script>
+<script type="module" src="/v18/assets18/profile-B1Zdspx2.js"></script>
     <meta charset="utf-8" />
     
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#101d24" />
     <meta name="robots" content="noindex" />
     <title>Escape from Danville</title>
-    <script type="module" crossorigin src="/v18/assets18/lobby18-Cuee4qgO.js"></script>
+    <script type="module" crossorigin src="/v18/assets18/lobby18-C96KzD-j.js"></script>
     <link rel="modulepreload" crossorigin href="/v18/assets18/cues-rIkKvklh.js">
-    <link rel="stylesheet" crossorigin href="/v18/assets18/lobby18-jE1fA3mX.css">
+    <link rel="stylesheet" crossorigin href="/v18/assets18/lobby18-CzFOgQsM.css">
   </head>
   <body data-m="0">
     <div id="app18">
@@ -46,13 +46,25 @@
             </button>
           </div>
         </header>
+        <div id="alerts18">
+          <button id="return18" class="smallbtn" data-go="party" hidden></button>
+          <aside id="invite18" aria-label="Social notification" hidden>
+            <span class="message" role="status"></span>
+            <span class="expires" role="timer"></span>
+            <button data-go="join">Join</button><button data-go="dismiss">Dismiss</button>
+            <button data-go="friends">View</button>
+          </aside>
+        </div>
         <main>
           <div class="brief">
-            <button id="return18" class="smallbtn" data-go="party" hidden></button>
             <div id="type" class="kicker"></div>
             <h1></h1>
             <p class="desc"></p>
             <div class="actions">
+              <div id="waiting18" hidden>
+                <span role="status"></span>
+                <button class="titlebtn primary" type="button" data-go="cancel">Cancel</button>
+              </div>
               <button class="titlebtn primary" id="play" data-go="play">
                 Play solo<i data-icon="arrow"></i></button
               ><button class="titlebtn" data-go="party"><i data-icon="people"></i>With friends</button>
@@ -92,19 +104,12 @@
             ><button class="smallbtn" data-go="info"><i data-icon="help"></i>Guide</button>
           </div>
         </div>
-        <div id="waiting18" hidden>
-          <span role="status"></span><button type="button" data-go="cancel">Cancel</button>
-        </div>
       </div>
       <dialog id="panel" aria-labelledby="panelTitle">
         <button class="x" aria-label="Close" data-go="close">×</button>
         <div id="inside"></div>
       </dialog>
 
-      <aside id="invite18" aria-live="polite" hidden>
-        <span></span><button data-go="join">Join</button><button data-go="dismiss">Dismiss</button
-        ><button data-go="friends">View</button>
-      </aside>
       <div id="toast18" role="status" hidden></div>
     </div>
   </body>
