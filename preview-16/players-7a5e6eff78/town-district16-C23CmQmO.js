@@ -1,0 +1,1 @@
+import{d as i,o as r,b as s,p as a}from"./town-plan16-92sypAv7.js";import{a5 as m}from"./index-Dm3eYHzY.js";import{p as e}from"./town-grid16-C3agVqcc.js";const{minX:p,maxX:c,minZ:d,maxZ:u}=s,l=(o,t)=>o>=p&&o<=c&&t>=d&&t<=u,v=r,x=i;let n;function w(){return n||=e(a),{...n}}w.revision=m;export{w as createTownDistrict,l as townContains,x as townDatum,v as townOrigin};
