@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<base href="/preview-16/">
+<script type="module" src="/v18/assets18/profile-BiIl0bNw.js"></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Sears &amp; Seek · Off the Record · Escape from Danville</title>
+    <meta name="theme-color" content="#071116" />
+    <link rel="icon" href="./sun.svg" />
+    <script type="module" crossorigin src="/v18/assets18/seek17-BBN22_-K.js"></script>
+    <link rel="modulepreload" crossorigin href="/v18/assets18/cues-Cbw3mNWE.js">
+    <link rel="modulepreload" crossorigin href="/v18/assets18/three.core-CG-V9np0.js">
+    <link rel="modulepreload" crossorigin href="/v18/assets18/arsenal-Dvc_3csq.js">
+    <link rel="stylesheet" crossorigin href="/v18/assets18/seek17-CS3Wn8qb.css">
+  </head>
+  <body>
+    <canvas id="street" aria-label="Nighttime in Danville"></canvas>
+    <div id="sceneShade"></div>
+    <div id="menu">
+      <div class="moon"></div>
+      <img class="sears" src="./sears.webp" alt="" />
+      <div class="glaze"></div>
+      <div id="grain"></div>
+      <header>
+        <a class="back" href="./?mode=royale&amp;town=blackhawk"><span>‹</span> Escape from Danville</a>
+        <div class="time"><i></i> 02:47 AM</div>
+        <button id="mute" aria-label="Mute sound" title="Mute sound"></button>
+      </header>
+      <main>
+        <div class="tag"><b></b> CO-OP HORROR <em> / </em> 1–8 PLAYERS</div>
+        <h1 aria-label="Sears and Seek">
+          <span>SEARS</span><br /><strong><i>&amp;</i>SEEK</strong>
+        </h1>
+        <div class="edition">Off the record <b>V17.9.3</b></div>
+        <p id="story">
+          Steal his interview. Make him chase his own voice.<br />
+          Fix three fuses, grab the keys and get out.
+        </p>
+        <div class="choices">
+          <button class="red" id="start" disabled>Play solo <span>→</span></button>
+          <button id="friends" disabled>With friends</button>
+        </div>
+        <div id="district" hidden>Casablanca &nbsp; / &nbsp; Provence &nbsp; / &nbsp; Shelterwood</div>
+        <div id="load" role="status">Loading the neighborhood…</div>
+      </main>
+      <footer>
+        <button id="music" aria-label="Play lobby song">
+          <span id="disc"></span>
+          <span class="track"
+            ><small id="trackLabel">Lobby music</small><b>One Hundred Percent</b
+            ><span id="trackProgress"></span
+          ></span>
+          <span id="musicIcon"></span>
+        </button>
+        <button id="nightOpen" aria-haspopup="dialog">
+          <i aria-hidden="true"></i>Night tapes <b id="nightCount">0 / 6</b>
+        </button>
+        <button id="bonusOpen"><i aria-hidden="true"></i>Outtakes <b id="foundCount">0 / 5</b></button>
+        <button id="voiceOpen"><span class="wave" aria-hidden="true"></span>Voice lines <b></b></button>
+      </footer>
+    </div>
+    <dialog id="voices" aria-labelledby="voiceTitle">
+      <div class="dialogTop">
+        <small>AI GAME VOICE &nbsp; / &nbsp; SEARS</small
+        ><button class="close" aria-label="Close voice lines">×</button>
+      </div>
+      <h2 id="voiceTitle">Voice lines</h2>
+      <div id="cueList"></div>
+    </dialog>
+    <dialog id="library" aria-labelledby="libraryTitle">
+      <div class="dialogTop">
+        <small>THE LOST INTERVIEWS &nbsp; / &nbsp; AI GAME VOICE</small>
+        <button class="close" aria-label="Close collection">×</button>
+      </div>
+      <h2 id="libraryTitle">Sears outtakes</h2>
+      <div id="extras">
+        <div id="shelf"></div>
+        <p id="shelfNote"></p>
+      </div>
+      <div id="nightShelf" hidden>
+        <div id="tapePlayer" class="nightPrint" aria-hidden="true"></div>
+        <div id="tapeLine" role="status"></div>
+        <div id="nightList"></div>
+        <p>Finish a night to keep one new scene on this browser. Your mic is never recorded.</p>
+      </div>
+    </dialog>
+    <dialog id="party" aria-labelledby="roomTitle">
+      <div id="roomOptions"></div>
+    </dialog>
+    <section id="hud" hidden>
+      <div id="threat"></div>
+      <div id="grab" hidden><img src="./sears.webp" alt="" /><strong>Got you.</strong></div>
+      <div id="missions">
+        <small id="zone">PROVENCE ROAD</small>
+        <h3 id="goal"></h3>
+        <div id="progress"></div>
+        <div id="signal"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span></span></div>
+      </div>
+      <div id="clock"></div>
+      <canvas
+        id="map"
+        width="440"
+        height="440"
+        aria-label="Street map with directions to objectives"
+      ></canvas>
+      <div id="reticle"></div>
+      <div id="locator"></div>
+      <div id="air" hidden>
+        <small><i></i> <span id="feed">SEARS SAYS</span> <span id="seconds"></span></small>
+        <strong id="command" aria-live="assertive"></strong>
+        <div id="answer"></div>
+        <div id="deadline"></div>
+      </div>
+      <div id="toast" role="status" hidden><b id="bonus"></b><span id="why"></span></div>
+      <div id="onRecord" role="status" hidden>
+        <div class="reels" aria-hidden="true"><i></i><i></i></div>
+        <div><small id="sessionTitle"></small><b id="sessionHint"></b></div>
+      </div>
+      <div id="meter" hidden>
+        <small id="task"></small>
+        <div id="rail"><div id="needle"></div></div>
+        <b id="tap"></b>
+      </div>
+      <div id="kit">
+        <div id="master" hidden></div>
+        <div id="numbers"><span id="chain"></span><strong id="points"></strong> PTS</div>
+        <div id="cassette">
+          <i></i><span><b id="tapes"></b><small id="playback"></small></span><kbd>R</kbd>
+        </div>
+      </div>
+      <div id="interaction">
+        <div id="prompt"></div>
+        <div id="sideAction" hidden><kbd>X</kbd> <span id="actionText"></span></div>
+      </div>
+      <div id="captions">
+        <div id="subtitle" aria-live="polite"></div>
+        <div id="ccCue"></div>
+      </div>
+      <div id="avatar">
+        <img id="face" alt="" />
+        <div>
+          <b id="name"></b><small id="ability"></small>
+          <div id="stamina"></div>
+        </div>
+      </div>
+      <div id="controls">
+        WASD Move &nbsp; Shift Sprint &nbsp; C Crouch &nbsp; F Light &nbsp; E Use &nbsp; X Action &nbsp; Tab
+        Map &nbsp; Esc Pause
+      </div>
+      <div id="alert"></div>
+      <div id="ptt" hidden></div>
+    </section>
+    <dialog id="rest" aria-labelledby="endTitle">
+      <small id="endTag">02:47 AM &nbsp; / &nbsp; DANVILLE</small>
+      <h2 id="endTitle">Paused</h2>
+      <p id="instructions"></p>
+      <section id="nightStory" hidden>
+        <div id="scenePrint" class="nightPrint" aria-hidden="true"></div>
+        <div class="storyCaption">
+          <small id="sceneNumber"></small>
+          <h3 id="sceneTitle"></h3>
+          <p id="sceneBeat"></p>
+        </div>
+        <button id="skipStory">Skip to results <span aria-hidden="true">›</span></button>
+      </section>
+      <div id="endCC" role="status"></div>
+      <div id="report" hidden>
+        <div class="result">
+          <b id="rank"></b>
+          <div><strong id="finalPoints"></strong><small id="personal"></small></div>
+        </div>
+        <div id="receipt"></div>
+        <div id="moment"></div>
+        <div id="newScene" hidden></div>
+        <div id="trackDrop"></div>
+      </div>
+      <div class="restActions">
+        <button class="red" id="resume">Resume</button>
+        <button id="return">Back to lobby</button><button id="chat" hidden>Enable proximity voice</button>
+      </div>
+    </dialog>
+  </body>
+</html>
